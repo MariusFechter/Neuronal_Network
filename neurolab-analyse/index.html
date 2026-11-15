@@ -156,6 +156,7 @@
       border-radius: 6px;
       border-left: 2px solid rgba(56, 182, 255, 0.3);
       box-shadow: -8px 0 18px rgba(0, 0, 0, 0.9), 0 10px 25px rgba(0, 0, 0, 0.8);
+        cursor: pointer; 
     }
 
     /* Freistehende Navigation Buttons */
@@ -634,39 +635,46 @@
     <div class="footer-brand-name">Neuronal Network</div>
   </footer>
 
-  <!-- Karussell-Steuerung -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const track = document.getElementById('carouselTrack');
-      const prevBtn = document.getElementById('prevBtn');
-      const nextBtn = document.getElementById('nextBtn');
-      const dots = document.querySelectorAll('#carouselDots .dot');
+<!-- Karussell-Steuerung -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dots = document.querySelectorAll('#carouselDots .dot');
 
-      if (!track) return;
+    if (!track) return;
 
-      const updateControls = () => {
-        const slideWidth = track.clientWidth;
-        const index = Math.round(track.scrollLeft / slideWidth);
+    const updateControls = () => {
+      const slideWidth = track.clientWidth;
+      const index = Math.round(track.scrollLeft / slideWidth);
 
-        prevBtn.classList.toggle('hidden', index === 0);
-        nextBtn.classList.toggle('hidden', index >= dots.length - 1);
+      prevBtn.classList.toggle('hidden', index === 0);
+      nextBtn.classList.toggle('hidden', index >= dots.length - 1);
 
-        dots.forEach((dot, i) => {
-          dot.classList.toggle('active', i === index);
-        });
-      };
-
-      nextBtn.addEventListener('click', () => {
-        track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
       });
+    };
 
-      prevBtn.addEventListener('click', () => {
-        track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
-      });
-
-      track.addEventListener('scroll', updateControls, { passive: true });
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
     });
-  </script>
+
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+    });
+
+    // NEU: Klick/Tap aufs Bild blättert weiter, auf der letzten Seite zurück zum Anfang
+    track.addEventListener('click', () => {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      const nextLeft = index >= dots.length - 1 ? 0 : (index + 1) * track.clientWidth;
+      track.scrollTo({ left: nextLeft, behavior: 'smooth' });
+    });
+
+    track.addEventListener('scroll', updateControls, { passive: true });
+  });
+</script>
 
   <!-- ===== Checkout-Performance: Safari/iOS-Fallback ===== -->
   <!-- Speculation Rules (oben im <head>) wird nur von Chrome/Edge ausgeführt.
